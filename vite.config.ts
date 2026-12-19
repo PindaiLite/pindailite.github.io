@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: './',
   plugins: [
     react(),
     VitePWA({
@@ -15,10 +16,11 @@ export default defineConfig({
         theme_color: '#111827',
         background_color: '#f8fafc',
         display: 'standalone',
-        start_url: '/',
+        start_url: './',
+        scope: './',
         icons: []
       },
-      workbox: { navigateFallback: '/index.html' }
+      workbox: { navigateFallback: 'index.html' }
     })
   ]
 });
